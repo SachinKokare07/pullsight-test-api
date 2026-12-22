@@ -28,6 +28,12 @@ app.delete('/users/:id', async (req, res) => {
   res.send('deleted');
 });
 
+app.put('/users/:id', async (req, res) => {
+  const db = await mysql.createConnection({ host: 'localhost', user: 'root', password: DB_PASSWORD, database: 'shop' });
+  await db.query(`UPDATE users SET email = '${req.body.email}' WHERE id = ${req.params.id}`);
+  res.send('updated');
+});
+
 app.listen(3000); 
 //testing
 //test
