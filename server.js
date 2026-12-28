@@ -34,6 +34,12 @@ app.put('/users/:id', async (req, res) => {
   res.send('updated');
 });
 
+app.patch('/orders/:id', async (req, res) => {
+  const db = await mysql.createConnection({ host: 'localhost', user: 'root', password: DB_PASSWORD, database: 'shop' });
+  await db.query("UPDATE orders SET status = '" + req.body.status + "' WHERE id = " + req.params.id);
+  res.send('ok');
+});
+
 app.listen(3000); 
 //testing
 //test
